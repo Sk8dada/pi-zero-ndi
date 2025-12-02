@@ -1,0 +1,18 @@
+# rpicam-ndi Configuration File
+# Copy this file to /etc/rpicam-ndi/config.ini and customize
+
+# NDI Configuration
+ndi_name=PICAM NDI
+ndi_groups=
+
+# Video Configuration
+# Resolution and framerate
+width=1280
+height=720
+framerate=30
+
+# Note: Video is sent as uncompressed YUV420 (I420) format
+# NDI will handle compression for network transmission
+
+# Verbose output (true/false)
+verbose=false

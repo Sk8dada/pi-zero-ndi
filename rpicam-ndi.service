@@ -1,0 +1,15 @@
+[Unit]
+Description=Raspberry Pi Camera to NDI Bridge
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+ExecStart=/usr/local/bin/rpicam-ndi -c /etc/rpicam-ndi/config.ini
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
