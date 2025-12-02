@@ -58,7 +58,7 @@ sh Install_NDI_SDK_Linux.sh
 sudo cp -r "NDI SDK for Linux/include/"* /usr/local/include/
 
 # Copy libraries (for Raspberry Pi, use aarch64-rpi4-linux-gnueabi)
-sudo cp "NDI SDK for Linux/lib/aarch64-rpi4-linux-gnueabi/"* /usr/local/lib/
+sudo cp "NDI SDK for Linux/lib/"* /usr/local/lib/
 
 # Update library cache
 sudo ldconfig
@@ -107,6 +107,8 @@ sudo nano /etc/rpicam-ndi/config.ini
 
 To have the NDI stream start automatically on boot:
 
+Be carful! If your Raspberry Pi user isn't "pi", update it in the .service file before copying it.
+
 ```bash
 # Copy service file
 sudo cp ../rpicam-ndi.service /etc/systemd/system/
@@ -142,7 +144,7 @@ framerate=30                   # Frames per second
 # NDI will handle compression for network transmission
 
 # Verbose output
-verbose=true                   # Enable detailed logging
+verbose=false                   # Enable detailed logging
 ```
 
 ### Recommended Settings for Pi Zero 2 W
